@@ -1,0 +1,38 @@
+# https://moonrepo.dev/docs/config/project
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+type: 'tool'
+language: 'python'
+stack: 'backend'
+platform: 'system'
+
+project:
+  name: 'research-finetune-llms'
+  description: 'LLM finetuning research — configs, scripts, and orchestration'
+  channel: '#amai-research'
+  maintainers: ['@amai-labs']
+
+tags:
+  - 'python'
+  - 'research'
+  - 'llm'
+  - 'finetuning'
+
+fileGroups:
+  sources:
+    - 'scripts/**/*.py'
+    - 'orchestrator/**/*.py'
+    - 'configs/**/*.yml'
+    - 'configs/**/*.yaml'
+  tests:
+    - 'tests/**/*.py'
+  configs:
+    - 'requirements.txt'
+
+tasks:
+  test:
+    command: 'python -m pytest tests/'
+    inputs:
+      - '@group(sources)'
+      - '@group(tests)'
+      - '@group(configs)'
